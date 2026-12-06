@@ -351,8 +351,15 @@ expect fun localeForNative(languageTag: String): Locale?
  * This `expect` function is implemented once per platform, each querying whatever its system
  * exposes — `java.util.Locale` on the JVM and Android, `NSLocale` on Apple targets, `Intl` in a
  * browser, the user's locale on Windows, and the `LC_ALL`, `LC_MESSAGES` and `LANG` environment
- * variables on Linux, where the `C` and `POSIX` locales count as reporting nothing. There is no shared implementation behind
- * them, so the tag a platform reports, and whether it reports one at all, differ.
+ * variables on Linux, where the `C` and `POSIX` locales count as reporting nothing. There is no
+ * shared implementation behind them, so the tag a platform reports, and whether it reports one at
+ * all, differ.
+ *
+ * Linux alone ever reports nothing in ordinary use — a container, CI job or service commonly runs
+ * with no locale set, or `C` — so there, when neither the environment nor [fallbackTag] names a
+ * locale, the answer is `en-US`, as the JVM gives on Linux in the same environment. Linux therefore
+ * cannot tell an unset environment from a user who chose `en-US`; read `LANG` directly if that
+ * matters.
  *
  * What they report is handled the same way everywhere. A tag that resolves to a shipped locale, as
  * [resolveLocale] would find it, gives that locale, keeping the device's region if the shipped one
@@ -365,7 +372,8 @@ expect fun localeForNative(languageTag: String): Locale?
  * @param fallbackTag An optional IETF BCP 47 language tag to fall back to when the platform reports
  *        nothing, handled the same way as a reported tag. Only a malformed one yields `null`.
  * @return The current native [Locale], the [fallbackTag]'s locale if the platform gave nothing, or
- *         `null` if neither gave a well-formed tag.
+ *         `null` if neither gave a well-formed tag. On Linux, `en-US` in place of the
+ *         [fallbackTag]'s locale when no fallback is given.
  * @see Locale.current
  * @see Locale.currentOrNull
  */

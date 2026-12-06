@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Built with Kotlin 2.5.0, Android Gradle Plugin 9.5.3 and Gradle 9.9.3**, and the Android target compiles against API 37.2. The minimum SDK and the public API are unchanged.
+- **Depends on kotlinx-serialization 1.13.0**, up from 1.11.0, which consumers receive through the API dependency. The Wasm target's `kotlin-browser` wrappers move to 2026.12.0.
+- **On Linux, `Locale.current` is `en-US` when the environment names no locale**, rather than throwing. With nothing set, or `LANG` or `LC_ALL` set to `C` or `POSIX`, `current` threw and `currentOrNull` was `null`, so code reading the current locale failed in containers, CI jobs and services on Linux alone: every other platform always reports a locale, and the JVM on Linux reports `en-US` in the same environment. A fallback passed to `currentNativeLocale` still wins over the default. This reverses the 4.2.0 behaviour (#46): on Linux, `currentOrNull` is never `null`, `Currency.current` is `USD` in such an environment, and an unset environment can no longer be told from one set to `en-US`. See ADR-0009.
+
 ## [4.3.0] - 2026-11-24
 
 A minor release that breaks source compatibility, deliberately, to fix how locales are identified and named. `Locale` and `Currency` are no longer data classes, so `copy` and `componentN` are gone, though code compiled against 4.2 keeps linking unless it calls them. Several results change **without a compile error**: `Locale.displayName` follows the user's language instead of being English, locale equality ignores the name, plain `sr` is Cyrillic, `Locale.current` keeps the device's region, a region can imply a script, and `BigDecimal.toString()` matches `java.math.BigDecimal`. In Swift, throwing calls are now `throws` and some labels changed. New targets: macOS arm64, Linux arm64 and Windows.

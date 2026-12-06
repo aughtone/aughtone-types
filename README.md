@@ -4,6 +4,8 @@ A Kotlin Multiplatform library of strongly-typed, shareable data types — money
 
 Targets: Android, JVM, iOS, macOS (arm64), JS, Wasm, Linux (x64 and arm64) and Windows (x64).
 
+Toolchain: Kotlin 2.5.0, Android Gradle Plugin 9.5.3 compiling against API 37.2, Gradle 9.9.3.
+
 ## 📥 Installation
 
 Published to Maven Central as `io.github.aughtone:types`.

@@ -186,6 +186,9 @@ class Locale @PublishedApi internal constructor(
          * This property provides a platform-independent way to access the user's active
          * locale settings. It is resolved using native platform APIs.
          *
+         * On Linux, an environment that names no locale — nothing set, `C` or `POSIX` — gives
+         * `en-US`, as the JVM does there, rather than throwing; see [currentNativeLocale].
+         *
          * @throws IllegalArgumentException if the system locale cannot be determined. Use
          *   [currentOrNull] to receive `null` instead.
          * @see currentOrNull
@@ -204,6 +207,9 @@ class Locale @PublishedApi internal constructor(
          *
          * Prefer [current] when there is no fallback: failing loudly beats silently rendering
          * someone else's language.
+         *
+         * On Linux this is never `null`: an environment that names no locale gives `en-US`, so
+         * `null` cannot be used there to detect an unset environment.
          *
          * @return The current [Locale], or `null` if the platform could not resolve one.
          */
