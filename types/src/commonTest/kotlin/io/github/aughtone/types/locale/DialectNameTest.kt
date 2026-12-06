@@ -50,8 +50,8 @@ class DialectNameTest {
     @Test
     fun `dialect names follow the bundled script rule`() {
         // The Serbian dialect names are Cyrillic, so a Latin reader gets none from the bundle.
-        assertNull(bundledNamesLanguage(localeFor("sr-Latn")!!)?.let { LocaleDialectNames.nameFor(it, "fr-CA") })
-        assertEquals("канадски француски", canadianFrench.localizedDisplayName(localeFor("sr")!!, LanguageDisplay.Dialect))
+        assertNull(bundledNamesLanguage(localeFor("sr-Latn")!!)?.let { LocaleDialectNames.nameFor(it, "nl-BE") })
+        assertEquals("фламански", localeFor("nl-BE")!!.localizedDisplayName(localeFor("sr")!!, LanguageDisplay.Dialect))
     }
 
     @Test

@@ -6,7 +6,7 @@ import io.github.aughtone.types.util.LazyMap
  * CLDR's dialect names for shipped locales — "Canadian French", "français canadien", "Flemish" —
  * by display language, for [LanguageDisplay.Dialect].
  *
- * Data source: Unicode CLDR 48.2.0, `cldr-localenames-full`, each display language's
+ * Data source: Unicode CLDR 49.0.0, `cldr-localenames-full`, each display language's
  * `languages.json`, keeping the language-region and language-script keys (`fr-CA`, `zh-Hant`) whose
  * tag is a shipped locale, without `-alt-` forms. The release and its integrity hash are pinned in
  * `docs/reference/README.md`, which also says how to regenerate this file. Do not edit by hand.
@@ -22,17 +22,17 @@ internal object LocaleDialectNames {
         "am" to
             "de-AT\u0001የኦስትሪያ ጀርመንኛ\u0001de-CH\u0001የስዊዝ ከፍተኛ ጀርመንኛ\u0001en-AU\u0001የአውስትራሊያ እንግሊዝኛ\u0001en-CA\u0001የካናዳ እንግሊዝኛ\u0001en-GB\u0001የብሪቲሽ እንግሊዝኛ\u0001en-US\u0001የአሜሪካ እንግሊዝኛ\u0001es-ES\u0001የአውሮፓ ስፓኒሽ\u0001es-MX\u0001የሜክሲኮ ስፓኒሽ\u0001fr-CA\u0001የካናዳ ፈረንሳይኛ\u0001fr-CH\u0001የስዊዝ ፈረንሳይኛ\u0001nl-BE\u0001ፍሌሚሽ\u0001pt-BR\u0001የብራዚል ፖርቹጋልኛ\u0001pt-PT\u0001የአውሮፓ ፖርቹጋልኛ\u0001zh-Hans\u0001ቀለል ያለ ቻይንኛ\u0001zh-Hant\u0001ባህላዊ ቻይንኛ",
         "ar" to
-            "de-AT\u0001الألمانية النمساوية\u0001es-ES\u0001الإسبانية الأوروبية\u0001es-MX\u0001الإسبانية المكسيكية\u0001pt-BR\u0001البرتغالية البرازيلية\u0001pt-PT\u0001البرتغالية الأوروبية\u0001zh-Hans\u0001الصينية المبسطة\u0001zh-Hant\u0001الصينية التقليدية",
+            "es-ES\u0001الإسبانية الأوروبية\u0001es-MX\u0001الإسبانية المكسيكية\u0001pt-BR\u0001البرتغالية البرازيلية\u0001pt-PT\u0001البرتغالية الأوروبية\u0001zh-Hans\u0001الصينية المبسطة\u0001zh-Hant\u0001الصينية التقليدية",
         "as" to
             "de-AT\u0001অষ্ট্ৰেলিয়ান জাৰ্মান\u0001de-CH\u0001ছুইচ হাই জাৰ্মান\u0001en-AU\u0001অষ্ট্ৰেলিয়ান ইংৰাজী\u0001en-CA\u0001কানাডিয়ান ইংৰাজী\u0001en-GB\u0001ব্ৰিটিছ ইংৰাজী\u0001en-US\u0001আমেৰিকান ইংৰাজী\u0001es-ES\u0001ইউৰোপীয়ান স্পেনিচ\u0001es-MX\u0001মেক্সিকান স্পেনিচ\u0001fr-CA\u0001কানাডিয়ান ফ্ৰেন্স\u0001fr-CH\u0001ছুইচ ফ্ৰেন্স\u0001nl-BE\u0001ফ্লেমিচ\u0001pt-BR\u0001ব্ৰাজিলিয়ান পৰ্তুগীজ\u0001pt-PT\u0001ইউৰোপীয়ান পৰ্তুগীজ\u0001zh-Hans\u0001সৰলীকৃত চীনা\u0001zh-Hant\u0001পৰম্পৰাগত চীনা",
         "az" to
-            "de-AT\u0001Avstriya almancası\u0001en-AU\u0001Avstraliya ingiliscəsi\u0001en-CA\u0001Kanada ingiliscəsi\u0001en-GB\u0001Britaniya ingiliscəsi\u0001en-US\u0001Amerika ingiliscəsi\u0001es-ES\u0001Kastiliya ispancası\u0001es-MX\u0001Meksika ispancası\u0001fr-CA\u0001Kanada fransızcası\u0001fr-CH\u0001İsveçrə fransızcası\u0001nl-BE\u0001flamand\u0001pt-BR\u0001Braziliya portuqalcası\u0001pt-PT\u0001Portuqaliya portuqalcası\u0001zh-Hans\u0001sadələşmiş çin\u0001zh-Hant\u0001ənənəvi çin",
+            "de-AT\u0001Avstriya almancası\u0001de-CH\u0001İsveçrə yüksək almancası\u0001en-AU\u0001Avstraliya ingiliscəsi\u0001en-CA\u0001Kanada ingiliscəsi\u0001en-GB\u0001Britaniya ingiliscəsi\u0001en-US\u0001Amerika ingiliscəsi\u0001es-ES\u0001Kastiliya ispancası\u0001es-MX\u0001Meksika ispancası\u0001fr-CA\u0001Kanada fransızcası\u0001fr-CH\u0001İsveçrə fransızcası\u0001nl-BE\u0001flamand\u0001pt-BR\u0001Braziliya portuqalcası\u0001pt-PT\u0001Portuqaliya portuqalcası\u0001zh-Hans\u0001sadələşmiş çin\u0001zh-Hant\u0001ənənəvi çin",
         "be" to
             "de-AT\u0001аўстрыйская нямецкая\u0001de-CH\u0001швейцарская літаратурная нямецкая\u0001en-AU\u0001аўстралійская англійская\u0001en-CA\u0001канадская англійская\u0001en-GB\u0001брытанская англійская\u0001en-US\u0001амерыканская англійская\u0001es-ES\u0001еўрапейская іспанская\u0001es-MX\u0001мексіканская іспанская\u0001fr-CA\u0001канадская французская\u0001fr-CH\u0001швейцарская французская\u0001nl-BE\u0001фламандская\u0001pt-BR\u0001бразільская партугальская\u0001pt-PT\u0001еўрапейская партугальская\u0001zh-Hans\u0001кітайская (спрошчаныя іерогліфы)\u0001zh-Hant\u0001кітайская (традыцыйныя іерогліфы)",
         "bg" to
-            "en-AU\u0001австралийски английски\u0001en-CA\u0001канадски английски\u0001en-GB\u0001британски английски\u0001en-US\u0001американски английски\u0001nl-BE\u0001фламандски\u0001zh-Hans\u0001китайски (опростен)\u0001zh-Hant\u0001китайски (традиционен)",
+            "nl-BE\u0001фламандски\u0001zh-Hans\u0001китайски (опростен)\u0001zh-Hant\u0001китайски (традиционен)",
         "bn" to
-            "es-ES\u0001স্প্যানিশ (ইউরোপ)\u0001nl-BE\u0001ফ্লেমিশ\u0001pt-BR\u0001পর্তুগিজ (ব্রাজিল)\u0001pt-PT\u0001পর্তুগিজ (ইউরোপ)",
+            "es-ES\u0001স্প্যানিশ (ইউরোপ)\u0001nl-BE\u0001ফ্লেমিশ\u0001pt-PT\u0001ইউরোপিয়ান পর্তুগিজ",
         "bo" to
             "en-CA\u0001དབྱིན་ཇིའི་སྐད། (ཁེ་ན་ཌ་)\u0001en-GB\u0001དབྱིན་ཇིའི་སྐད། (དབྱིན་ལན་)\u0001en-US\u0001དབྱིན་ཇིའི་སྐད། (ཨ་རི་)",
         "ca" to
@@ -58,7 +58,7 @@ internal object LocaleDialectNames {
         "fi" to
             "de-AT\u0001itävallansaksa\u0001de-CH\u0001sveitsinyläsaksa\u0001en-AU\u0001australianenglanti\u0001en-CA\u0001kanadanenglanti\u0001en-GB\u0001britannianenglanti\u0001en-US\u0001amerikanenglanti\u0001es-ES\u0001euroopanespanja\u0001es-MX\u0001meksikonespanja\u0001fr-CA\u0001kanadanranska\u0001fr-CH\u0001sveitsinranska\u0001nl-BE\u0001flaami\u0001pt-BR\u0001brasilianportugali\u0001pt-PT\u0001euroopanportugali",
         "fil" to
-            "en-US\u0001Ingles (American)\u0001es-ES\u0001European Spanish\u0001es-MX\u0001Mexican na Espanyol\u0001nl-BE\u0001Flemish\u0001pt-PT\u0001European Portuguese\u0001zh-Hans\u0001Pinasimpleng Chinese\u0001zh-Hant\u0001Tradisyonal na Chinese",
+            "de-AT\u0001Austrian German\u0001de-CH\u0001Swiss High German\u0001en-AU\u0001Australian English\u0001en-CA\u0001Canadian English\u0001en-GB\u0001British English\u0001en-US\u0001American English\u0001es-ES\u0001European Spanish\u0001es-MX\u0001Mexican na Espanyol\u0001fr-CA\u0001Canadian French\u0001fr-CH\u0001Swiss French\u0001nl-BE\u0001Flemish\u0001pt-PT\u0001European Portuguese\u0001zh-Hans\u0001Simplified Chinese\u0001zh-Hant\u0001Traditional Chinese",
         "fr" to
             "de-AT\u0001allemand autrichien\u0001de-CH\u0001allemand suisse\u0001en-AU\u0001anglais australien\u0001en-CA\u0001anglais canadien\u0001en-GB\u0001anglais britannique\u0001en-US\u0001anglais américain\u0001es-ES\u0001espagnol d’Espagne\u0001es-MX\u0001espagnol du Mexique\u0001fr-CA\u0001français canadien\u0001fr-CH\u0001français suisse\u0001nl-BE\u0001flamand\u0001pt-BR\u0001portugais brésilien\u0001pt-PT\u0001portugais européen\u0001zh-Hans\u0001chinois simplifié\u0001zh-Hant\u0001chinois traditionnel",
         "gl" to
@@ -80,7 +80,7 @@ internal object LocaleDialectNames {
         "id" to
             "de-CH\u0001Jerman Tinggi (Swiss)\u0001en-GB\u0001Inggris (Britania)\u0001es-ES\u0001Spanyol (Eropa)\u0001pt-PT\u0001Portugis (Eropa)",
         "ig" to
-            "de-AT\u0001Austrian German\u0001de-CH\u0001Swiss High German\u0001en-AU\u0001Bekee ndị Australia\u0001en-CA\u0001Bekee ndị Canada\u0001en-GB\u0001Bekee ndị United Kingdom\u0001en-US\u0001Bekee ndị America\u0001es-ES\u0001Spanish ndị Europe\u0001es-MX\u0001Spanish ndị Mexico\u0001fr-CA\u0001Canadian French\u0001fr-CH\u0001Swiss French\u0001nl-BE\u0001Flemish\u0001pt-BR\u0001Asụsụ Portugese ndị Brazil\u0001pt-PT\u0001Asụsụ Portuguese ndị Europe\u0001zh-Hans\u0001Asụsụ Chaịniiz dị mfe\u0001zh-Hant\u0001Asụsụ ọdịnala Chaịniiz",
+            "de-AT\u0001Asụsụ Austrian German\u0001de-CH\u0001Asụsụ Swiss High German\u0001en-AU\u0001Bekee ndị Australia\u0001en-CA\u0001Bekee ndị Canada\u0001en-GB\u0001Bekee ndị United Kingdom\u0001en-US\u0001Bekee ndị America\u0001es-ES\u0001Spanish ndị Europe\u0001es-MX\u0001Spanish ndị Mexico\u0001fr-CA\u0001Asụsụ Canadian French\u0001fr-CH\u0001Asụsụ Swiss French\u0001nl-BE\u0001Flemish\u0001pt-BR\u0001Asụsụ Portugese ndị Brazil\u0001pt-PT\u0001Asụsụ Portuguese ndị Europe\u0001zh-Hans\u0001Asụsụ Chaịniiz dị mfe\u0001zh-Hant\u0001Asụsụ ọdịnala Chaịniiz",
         "is" to
             "de-AT\u0001austurrísk þýska\u0001de-CH\u0001svissnesk háþýska\u0001en-AU\u0001áströlsk enska\u0001en-CA\u0001kanadísk enska\u0001en-GB\u0001bresk enska\u0001en-US\u0001bandarísk enska\u0001es-ES\u0001evrópsk spænska\u0001es-MX\u0001mexíkósk spænska\u0001fr-CA\u0001kanadísk franska\u0001fr-CH\u0001svissnesk franska\u0001nl-BE\u0001flæmska\u0001pt-BR\u0001brasílísk portúgalska\u0001pt-PT\u0001evrópsk portúgalska\u0001zh-Hans\u0001kínverska (einfölduð)\u0001zh-Hant\u0001kínverska (hefðbundin)",
         "it" to
@@ -88,7 +88,7 @@ internal object LocaleDialectNames {
         "ja" to
             "de-CH\u0001標準ドイツ語 (スイス)\u0001en-AU\u0001オーストラリア英語\u0001en-CA\u0001カナダ英語\u0001en-GB\u0001イギリス英語\u0001en-US\u0001アメリカ英語\u0001es-ES\u0001スペイン語 (イベリア半島)\u0001nl-BE\u0001フラマン語\u0001pt-PT\u0001ポルトガル語 (イベリア半島)\u0001zh-Hans\u0001簡体中国語\u0001zh-Hant\u0001繁体中国語",
         "jv" to
-            "de-AT\u0001Jérman Ostenrik\u0001de-CH\u0001Jérman Switserlan\u0001en-AU\u0001Inggris Ostrali\u0001en-CA\u0001Inggris Kanada\u0001en-GB\u0001Inggris Karajan Manunggal\u0001en-US\u0001Inggris Amérika Sarékat\u0001es-ES\u0001Spanyol (Eropah)\u0001es-MX\u0001Spanyol (Meksiko)\u0001fr-CA\u0001Prancis Kanada\u0001fr-CH\u0001Prancis Switserlan\u0001nl-BE\u0001Flemis\u0001pt-BR\u0001Portugis Brasil\u0001pt-PT\u0001Portugis Portugal\u0001zh-Hans\u0001Tyonghwa (Ringkes)\u0001zh-Hant\u0001Tyonghwa (Tradisional)",
+            "de-AT\u0001Jerman Austria\u0001de-CH\u0001Swiss Standar Jerman\u0001en-AU\u0001Inggris Australia\u0001en-CA\u0001Inggris Kanada\u0001en-GB\u0001Inggris Britania Raya\u0001en-US\u0001Inggris Amerika Serikat\u0001es-ES\u0001Spanyol Eropa\u0001es-MX\u0001Spanyol Meksiko\u0001fr-CA\u0001Prancis Kanada\u0001fr-CH\u0001Prancis Swiss\u0001nl-BE\u0001Flemish\u0001pt-BR\u0001Portugis Brasil\u0001pt-PT\u0001Portugis Eropa\u0001zh-Hans\u0001Tyonghwa (Ringkes)",
         "ka" to
             "de-AT\u0001ავსტრიული გერმანული\u0001de-CH\u0001შვეიცარიული ზემოგერმანული\u0001en-AU\u0001ავსტრალიური ინგლისური\u0001en-CA\u0001კანადური ინგლისური\u0001en-GB\u0001ბრიტანული ინგლისური\u0001en-US\u0001ამერიკული ინგლისური\u0001es-ES\u0001ევროპული ესპანური\u0001es-MX\u0001მექსიკური ესპანური\u0001fr-CA\u0001კანადური ფრანგული\u0001fr-CH\u0001შვეიცარიული ფრანგული\u0001nl-BE\u0001ფლამანდიური\u0001pt-BR\u0001ბრაზილიური პორტუგალიური\u0001pt-PT\u0001ევროპული პორტუგალიური\u0001zh-Hans\u0001გამარტივებული ჩინური\u0001zh-Hant\u0001ტრადიციული ჩინური",
         "kk" to
@@ -138,7 +138,7 @@ internal object LocaleDialectNames {
         "pl" to
             "de-AT\u0001niemiecki austriacki\u0001de-CH\u0001wysokoniemiecki szwajcarski\u0001en-AU\u0001angielski australijski\u0001en-CA\u0001angielski kanadyjski\u0001en-GB\u0001angielski brytyjski\u0001en-US\u0001angielski amerykański\u0001es-ES\u0001europejski hiszpański\u0001es-MX\u0001meksykański hiszpański\u0001fr-CA\u0001francuski kanadyjski\u0001fr-CH\u0001francuski szwajcarski\u0001nl-BE\u0001flamandzki\u0001pt-BR\u0001brazylijski portugalski\u0001pt-PT\u0001europejski portugalski\u0001zh-Hans\u0001chiński uproszczony\u0001zh-Hant\u0001chiński tradycyjny",
         "ps" to
-            "de-AT\u0001اتريشي آلماني\u0001de-CH\u0001سویس های جرمن\u0001en-AU\u0001آسټرالياوي انګليسي\u0001en-CA\u0001کاناډايي انګلیسي\u0001en-GB\u0001بريتانوی انګلیسي\u0001es-ES\u0001اروپايي هسپانوي\u0001es-MX\u0001ميکسيکي هسپانوي\u0001fr-CA\u0001کاناډايي فرانسوي\u0001fr-CH\u0001سويسي فرانسوي\u0001nl-BE\u0001فلېمېشي\u0001pt-BR\u0001برازیلي پرتګالي\u0001pt-PT\u0001اروپايي پرتګالي\u0001zh-Hant\u0001دوديزه چيني",
+            "de-AT\u0001اتريشي آلماني\u0001de-CH\u0001سویس های جرمن\u0001es-ES\u0001اروپايي هسپانوي\u0001es-MX\u0001ميکسيکي هسپانوي\u0001fr-CA\u0001کاناډايي فرانسوي\u0001fr-CH\u0001سويسي فرانسوي\u0001nl-BE\u0001فلېمېشي\u0001zh-Hans\u0001ساده شوې چیني\u0001zh-Hant\u0001دوديزه چيني",
         "pt" to
             "de-CH\u0001alto alemão (Suíça)\u0001nl-BE\u0001flamengo\u0001zh-Hans\u0001chinês simplificado\u0001zh-Hant\u0001chinês tradicional",
         "ro" to
@@ -146,7 +146,7 @@ internal object LocaleDialectNames {
         "ru" to
             "de-AT\u0001австрийский немецкий\u0001de-CH\u0001литературный швейцарский немецкий\u0001en-AU\u0001австралийский английский\u0001en-CA\u0001канадский английский\u0001en-GB\u0001британский английский\u0001en-US\u0001американский английский\u0001es-ES\u0001европейский испанский\u0001es-MX\u0001мексиканский испанский\u0001fr-CA\u0001канадский французский\u0001fr-CH\u0001швейцарский французский\u0001nl-BE\u0001фламандский\u0001pt-BR\u0001бразильский португальский\u0001pt-PT\u0001европейский португальский\u0001zh-Hans\u0001китайский, упрощенное письмо\u0001zh-Hant\u0001китайский, традиционное письмо",
         "sd" to
-            "de-AT\u0001آسٽريائي جرمن\u0001de-CH\u0001سوئس هائي جرمن\u0001en-AU\u0001آسٽريليائي انگريزي\u0001en-CA\u0001ڪينيڊيائي انگريزي\u0001en-GB\u0001برطانوي انگريزي\u0001en-US\u0001آمريڪي انگريزي\u0001es-ES\u0001يورپي اسپيني\u0001es-MX\u0001ميڪسيڪين اسپيني\u0001fr-CA\u0001ڪينيڊيائي فرانسيسي\u0001fr-CH\u0001سوئس فرانسيسي\u0001nl-BE\u0001فليمش\u0001pt-BR\u0001برازيلي پرتگالي\u0001pt-PT\u0001يورپي پرتگالي\u0001zh-Hant\u0001روايتي چيني",
+            "de-AT\u0001آسٽريائي جرمن\u0001de-CH\u0001سوئس هائي جرمن\u0001en-AU\u0001آسٽريليائي انگريزي\u0001en-CA\u0001ڪينيڊيائي انگريزي\u0001en-GB\u0001برطانوي انگريزي\u0001en-US\u0001آمريڪي انگريزي\u0001es-ES\u0001يورپي اسپيني\u0001es-MX\u0001ميڪسيڪين اسپيني\u0001fr-CA\u0001ڪينيڊيائي فرانسيسي\u0001fr-CH\u0001سوئس فرانسيسي\u0001nl-BE\u0001فليمش\u0001pt-BR\u0001برازيلي پرتگالي\u0001pt-PT\u0001يورپي پرتگالي\u0001zh-Hans\u0001سليس چيني\u0001zh-Hant\u0001روايتي چيني",
         "si" to
             "de-AT\u0001ඔස්ට්‍රියානු ජර්මන්\u0001de-CH\u0001ස්විස් උසස් ජර්මන්\u0001en-AU\u0001ඕස්ට්‍රේලියානු ඉංග්‍රීසි\u0001en-CA\u0001කැනේඩියානු ඉංග්‍රීසි\u0001en-GB\u0001බ්‍රිතාන්‍ය ඉංග්‍රීසි\u0001en-US\u0001ඇමෙරිකානු ඉංග්‍රීසි\u0001es-ES\u0001යුරෝපීය ස්පාඤ්ඤ\u0001es-MX\u0001මෙක්සිකානු ස්පාඤ්ඤ\u0001fr-CA\u0001කැනේඩියානු ප්‍රංශ\u0001fr-CH\u0001ස්විස් ප්‍රංශ\u0001nl-BE\u0001ෆ්ලෙමිශ්\u0001pt-BR\u0001බ්‍රසීල පෘතුගීසි\u0001pt-PT\u0001යුරෝපීය පෘතුගීසි\u0001zh-Hans\u0001සරල චීන\u0001zh-Hant\u0001සාම්ප්‍රදායික චීන",
         "sk" to
@@ -158,13 +158,13 @@ internal object LocaleDialectNames {
         "sq" to
             "de-AT\u0001gjermanishte austriake\u0001de-CH\u0001gjermanishte zvicerane (dialekti i Alpeve)\u0001en-AU\u0001anglishte australiane\u0001en-CA\u0001anglishte kanadeze\u0001en-GB\u0001anglishte britanike\u0001en-US\u0001anglishte amerikane\u0001es-ES\u0001spanjishte evropiane\u0001es-MX\u0001spanjishte meksikane\u0001fr-CA\u0001frëngjishte kanadeze\u0001fr-CH\u0001frëngjishte zvicerane\u0001nl-BE\u0001flamandisht\u0001pt-BR\u0001portugalishte braziliane\u0001pt-PT\u0001portugalishte evropiane\u0001zh-Hans\u0001kinezishte e thjeshtuar\u0001zh-Hant\u0001kinezishte tradicionale",
         "sr" to
-            "de-AT\u0001аустријски немачки\u0001de-CH\u0001швајцарски високи немачки\u0001en-GB\u0001енглески (Велика Британија)\u0001en-US\u0001енглески (Сједињене Америчке Државе)\u0001es-ES\u0001европски шпански\u0001es-MX\u0001мексички шпански\u0001fr-CA\u0001канадски француски\u0001fr-CH\u0001швајцарски француски\u0001nl-BE\u0001фламански\u0001pt-BR\u0001бразилски португалски\u0001pt-PT\u0001европски португалски\u0001zh-Hans\u0001поједностављени кинески\u0001zh-Hant\u0001традиционални кинески",
+            "de-CH\u0001стандардни немачки (Швајцарска)\u0001en-GB\u0001енглески (Велика Британија)\u0001en-US\u0001енглески (Сједињене Америчке Државе)\u0001es-ES\u0001европски шпански\u0001es-MX\u0001мексички шпански\u0001nl-BE\u0001фламански\u0001pt-BR\u0001бразилски португалски\u0001pt-PT\u0001европски португалски\u0001zh-Hans\u0001поједностављени кинески\u0001zh-Hant\u0001традиционални кинески",
         "su" to
             "de-AT\u0001Jérman Austria\u0001de-CH\u0001Jérman Swiss Luhur\u0001en-AU\u0001Inggris Australia\u0001en-CA\u0001Inggris Kanada\u0001en-US\u0001Inggris Amerika\u0001es-ES\u0001Spanyol Éropa\u0001es-MX\u0001Spanyol Méksiko\u0001fr-CA\u0001Prancis Kanada\u0001fr-CH\u0001Prancis Swiss\u0001pt-BR\u0001Portugis Brasil\u0001pt-PT\u0001Portugis Éropa\u0001zh-Hans\u0001Tiongkok Sederhana\u0001zh-Hant\u0001Tiongkok Tradisional",
         "sv" to
             "de-AT\u0001österrikisk tyska\u0001de-CH\u0001schweizisk högtyska\u0001en-AU\u0001australisk engelska\u0001en-CA\u0001kanadensisk engelska\u0001en-GB\u0001brittisk engelska\u0001en-US\u0001amerikansk engelska\u0001es-ES\u0001europeisk spanska\u0001es-MX\u0001mexikansk spanska\u0001fr-CA\u0001kanadensisk franska\u0001fr-CH\u0001schweizisk franska\u0001nl-BE\u0001flamländska\u0001pt-BR\u0001brasiliansk portugisiska\u0001pt-PT\u0001europeisk portugisiska\u0001zh-Hans\u0001förenklad kinesiska\u0001zh-Hant\u0001traditionell kinesiska",
         "sw" to
-            "en-GB\u0001Kiingereza (Uingereza)\u0001es-ES\u0001Kihispania (Ulaya)\u0001nl-BE\u0001Kiflemi\u0001pt-BR\u0001Kireno (Brazili)\u0001pt-PT\u0001Kireno (Ulaya)\u0001zh-Hans\u0001Kichina (Kilichorahisishwa)\u0001zh-Hant\u0001Kichina cha Jadi",
+            "en-GB\u0001Kiingereza (Uingereza)\u0001es-ES\u0001Kihispania cha Ulaya\u0001es-MX\u0001Kihispania cha Meksiko\u0001nl-BE\u0001Kiflemi\u0001pt-BR\u0001Kireno cha Brazili\u0001pt-PT\u0001Kireno cha Ulaya\u0001zh-Hans\u0001Kichina (Kilichorahisishwa)\u0001zh-Hant\u0001Kichina cha Jadi",
         "ta" to
             "de-AT\u0001ஆஸ்திரிய ஜெர்மன்\u0001de-CH\u0001ஸ்விஸ் ஹை ஜெர்மன்\u0001en-AU\u0001ஆஸ்திரேலிய ஆங்கிலம்\u0001en-CA\u0001கனடிய ஆங்கிலம்\u0001en-GB\u0001பிரிட்டிஷ் ஆங்கிலம்\u0001en-US\u0001அமெரிக்க ஆங்கிலம்\u0001es-ES\u0001ஐரோப்பிய ஸ்பானிஷ்\u0001es-MX\u0001மெக்ஸிகன் ஸ்பானிஷ்\u0001fr-CA\u0001கனடிய பிரெஞ்சு\u0001fr-CH\u0001ஸ்விஸ் பிரஞ்சு\u0001nl-BE\u0001ஃப்லெமிஷ்\u0001pt-BR\u0001பிரேசிலிய போர்ச்சுகீஸ்\u0001pt-PT\u0001ஐரோப்பிய போர்ச்சுகீஸ்\u0001zh-Hans\u0001எளிதாக்கப்பட்ட சீனம்\u0001zh-Hant\u0001பாரம்பரிய சீனம்",
         "te" to
@@ -174,7 +174,7 @@ internal object LocaleDialectNames {
         "th" to
             "de-AT\u0001เยอรมัน - ออสเตรีย\u0001de-CH\u0001เยอรมันสูง (สวิส)\u0001en-AU\u0001อังกฤษ - ออสเตรเลีย\u0001en-CA\u0001อังกฤษ - แคนาดา\u0001en-GB\u0001อังกฤษ - สหราชอาณาจักร\u0001en-US\u0001อังกฤษ - สหรัฐอเมริกา\u0001es-ES\u0001สเปน - ยุโรป\u0001es-MX\u0001สเปน - เม็กซิโก\u0001fr-CA\u0001ฝรั่งเศส - แคนาดา\u0001fr-CH\u0001ฝรั่งเศส - สวิส\u0001nl-BE\u0001เฟลมิช\u0001pt-BR\u0001โปรตุเกส - บราซิล\u0001pt-PT\u0001โปรตุเกส - ยุโรป\u0001zh-Hans\u0001จีนตัวย่อ\u0001zh-Hant\u0001จีนตัวเต็ม",
         "tl" to
-            "en-US\u0001Ingles (American)\u0001es-ES\u0001European Spanish\u0001es-MX\u0001Mexican na Espanyol\u0001nl-BE\u0001Flemish\u0001pt-PT\u0001European Portuguese\u0001zh-Hans\u0001Pinasimpleng Chinese\u0001zh-Hant\u0001Tradisyonal na Chinese",
+            "de-AT\u0001Austrian German\u0001de-CH\u0001Swiss High German\u0001en-AU\u0001Australian English\u0001en-CA\u0001Canadian English\u0001en-GB\u0001British English\u0001en-US\u0001American English\u0001es-ES\u0001European Spanish\u0001es-MX\u0001Mexican na Espanyol\u0001fr-CA\u0001Canadian French\u0001fr-CH\u0001Swiss French\u0001nl-BE\u0001Flemish\u0001pt-PT\u0001European Portuguese\u0001zh-Hans\u0001Simplified Chinese\u0001zh-Hant\u0001Traditional Chinese",
         "tr" to
             "de-AT\u0001Avusturya Almancası\u0001de-CH\u0001İsviçre Yüksek Almancası\u0001en-AU\u0001Avustralya İngilizcesi\u0001en-CA\u0001Kanada İngilizcesi\u0001en-GB\u0001İngiliz İngilizcesi\u0001en-US\u0001Amerikan İngilizcesi\u0001es-ES\u0001Avrupa İspanyolcası\u0001es-MX\u0001Meksika İspanyolcası\u0001fr-CA\u0001Kanada Fransızcası\u0001fr-CH\u0001İsviçre Fransızcası\u0001nl-BE\u0001Flamanca\u0001pt-BR\u0001Brezilya Portekizcesi\u0001pt-PT\u0001Avrupa Portekizcesi\u0001zh-Hans\u0001Basitleştirilmiş Çince\u0001zh-Hant\u0001Geleneksel Çince",
         "ug" to
@@ -192,7 +192,7 @@ internal object LocaleDialectNames {
         "zh" to
             "de-AT\u0001奥地利德语\u0001de-CH\u0001瑞士高地德语\u0001en-AU\u0001澳大利亚英语\u0001en-CA\u0001加拿大英语\u0001en-GB\u0001英国英语\u0001en-US\u0001美国英语\u0001es-ES\u0001欧洲西班牙语\u0001es-MX\u0001墨西哥西班牙语\u0001fr-CA\u0001加拿大法语\u0001fr-CH\u0001瑞士法语\u0001nl-BE\u0001弗拉芒语\u0001pt-BR\u0001巴西葡萄牙语\u0001pt-PT\u0001欧洲葡萄牙语\u0001zh-Hans\u0001简体中文\u0001zh-Hant\u0001繁体中文",
         "zu" to
-            "de-AT\u0001isi-Austrian German\u0001de-CH\u0001Isi-Swiss High German\u0001en-AU\u0001i-Australian English\u0001en-CA\u0001i-Canadian English\u0001en-GB\u0001i-British English\u0001en-US\u0001i-American English\u0001es-ES\u0001isi-European Spanish\u0001es-MX\u0001isi-Mexican Spanish\u0001fr-CA\u0001isi-Canadian French\u0001fr-CH\u0001isi-Swiss French\u0001nl-BE\u0001isi-Flemish\u0001pt-BR\u0001isi-Brazillian Portuguese\u0001pt-PT\u0001isi-European Portuguese\u0001zh-Hans\u0001isi-Chinese (esenziwe-lula)\u0001zh-Hant\u0001Isi-Chinese Sasendulo",
+            "en-AU\u0001i-Australian English\u0001en-CA\u0001i-Canadian English\u0001en-GB\u0001i-British English\u0001en-US\u0001i-American English\u0001es-ES\u0001isi-European Spanish\u0001es-MX\u0001isi-Mexican Spanish\u0001fr-CA\u0001isi-Canadian French\u0001fr-CH\u0001isi-Swiss French\u0001nl-BE\u0001isi-Flemish\u0001pt-BR\u0001isi-Brazillian Portuguese\u0001pt-PT\u0001isi-European Portuguese\u0001zh-Hans\u0001isi-Chinese (esenziwe-lula)",
     )
 
     private val byLanguage = LazyMap<String, Map<String, String>>(

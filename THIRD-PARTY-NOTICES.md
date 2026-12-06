@@ -16,15 +16,15 @@ The list is published as freely downloadable reference data. This library reprod
 The localized display names compiled into `io.github.aughtone.types.locale.LocaleDisplayNameSupplement`, and into `LocaleDisplayNameTable` in the Linux and Windows artifacts, the English language, script and region names compiled into `EnglishSubtagNames`, and the dialect names compiled into `LocaleDialectNames`, are derived from the Unicode Common Locale Data Repository.
 
 Source: https://cldr.unicode.org
-Pinned source: `cldr-localenames-full` version 48.2.0, published on the npm registry.
-Integrity: `sha512-4o0paYDz0UXhfhChAVFkmVl2CP0YTSEqE6WrC0fNafaSC5u5DAXphxH3SZ1Ujczarikr8DToKZfiok6EqWLdNQ==`
+Pinned source: `cldr-localenames-full` version 49.0.0, published on the npm registry.
+Integrity: `sha512-nTBCysDVK+JHb2hPhb26fJGp9+Lw0mOiqVsJ/9aTEQIduBTnghTSLgZitsM7FLa1Vjr0K0hfBQMdBgoyDxK0nQ==`
 Licence text as shipped with that package: [`docs/reference/UNICODE-LICENSE-V3.txt`](docs/reference/UNICODE-LICENSE-V3.txt)
 
 Names are composed from CLDR's own `languages`, `territories` and `scripts` data using CLDR's own `localeDisplayPattern`, rather than being transcribed, so the strings are CLDR's values arranged by CLDR's rule.
 
-**A part of the data does not come from that release.** CLDR 48.2.0 cannot name 619 of the locale and display-language pairs this library ships. Those were taken instead from the CLDR data that platform implementations ship — `java.util.Locale` on a JDK 26 runtime, `NSLocale` on Apple, and `Intl.DisplayNames` in a Chromium browser — as measured on 2026-09-28. They remain Unicode CLDR data and carry the same licence, but they are **not reproducible from the pinned release**, because each platform ships its own CLDR version and, in places, its own additions. Of the names that ship, 16,590 come from the pinned release and 207 from platform implementations.
+**A part of the data does not come from that release.** Where CLDR cannot name a pair, names were taken from the CLDR data that platform implementations ship — `java.util.Locale` on a JDK 26 runtime, `NSLocale` on Apple, and `Intl.DisplayNames` in a Chromium browser — as measured in 2026. They remain Unicode CLDR data and carry the same licence, but they are **not reproducible from the pinned release**, because each platform ships its own CLDR version and, in places, its own additions. Three more names come from CLDR 48.2.0, from locales CLDR 49 removed. In the Linux and Windows table, 20,550 names come from the pinned release, 227 from platform implementations and 3 from CLDR 48.2.0; `docs/reference/README.md` keeps the current figures.
 
-Six pairs can be named by neither, and fall back to the English name.
+Pairs no source can name, most of them names rendered in a Canadian Indigenous language, fall back to the English name.
 
 The Unicode License permits use, copying, modification, merging, publication, distribution and sale of the data, provided the copyright and permission notice appear with all copies or in associated documentation. This file, together with the licence text linked above, is that documentation.
 

@@ -102,8 +102,8 @@ class DisplayNameOrderTest {
 
     @Test
     fun `the bundled CLDR name tables hold what was generated`() {
-        assertEquals(637, EnglishSubtagNames.languages.size)
-        assertEquals(213, EnglishSubtagNames.scripts.size)
+        assertEquals(645, EnglishSubtagNames.languages.size)
+        assertEquals(215, EnglishSubtagNames.scripts.size)
         assertEquals(295, EnglishSubtagNames.regions.size)
         assertEquals("Konkani", EnglishSubtagNames.languages["kok"])
         assertEquals("Traditional", EnglishSubtagNames.scripts["Hant"])
