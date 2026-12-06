@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.4.0] - 2026-12-06
+
+A minor release with no API change. It moves the build to Kotlin 2.5.0 and kotlinx-serialization 1.13.0, makes `Locale.current` answer `en-US` on Linux when the environment names no locale instead of throwing, moves the bundled locale names to Unicode CLDR 49.0.0, and gives Traditional Chinese and Latin-script Serbian readers names on Linux and Windows. Several results change **without a compile error**: read the Changed entries before upgrading.
+
+### Changed
+
+- **Built with Kotlin 2.5.0, Android Gradle Plugin 9.5.3 and Gradle 9.9.3**, and the Android target compiles against API 37.2. The minimum SDK and the public API are unchanged.
+- **Depends on kotlinx-serialization 1.13.0**, up from 1.11.0, which consumers receive through the API dependency. The Wasm target's `kotlin-browser` wrappers move to 2026.12.0.
+- **On Linux, `Locale.current` is `en-US` when the environment names no locale**, rather than throwing. With nothing set, or `LANG` or `LC_ALL` set to `C` or `POSIX`, `current` threw and `currentOrNull` was `null`, so code reading the current locale failed in containers, CI jobs and services on Linux alone: every other platform always reports a locale, and the JVM on Linux reports `en-US` in the same environment. A fallback passed to `currentNativeLocale` still wins over the default. This reverses the 4.2.0 behaviour (#46): on Linux, `currentOrNull` is never `null`, `Currency.current` is `USD` in such an environment, and an unset environment can no longer be told from one set to `en-US`. See ADR-0009.
+- **Bundled locale names follow Unicode CLDR 49.0.0**, up from 48.2.0. About 230 names in the bundled tables change wording, mostly spelling and capitalisation, concentrated in Javanese, Hungarian, Igbo, Bengali, Slovenian and Swahili: in Amharic, Polish is "ፖሊሽኛ" where it was "ፖሊሽ". 24 names that CLDR 49 gives in English now fall back to the English name, and 81 pairs nothing could name before gain one. 44 of the 1,015 dialect names change, many to the plain "language (region)" form: in Serbian, Canadian French is "француски (Канада)" where it was "канадски француски". Three English region names change: `SH` is "St. Helena, Ascension & Tristan da Cunha", `TF` "French Southern and Antarctic Lands" and `HM` "Heard Island & McDonald Islands". Region scripts and language aliases are unchanged. CLDR 49 no longer ships locales below its Basic coverage level in its production data, among them Mi'kmaq, Mohawk and Okanagan; their names for themselves are kept from 48.2.0. Off Linux and Windows most names still come from the platform, so most of this shows there only where a platform cannot name a pair. ICU4J, a test dependency, moves to 79.1 with it. (#60)
+
+### Fixed
+
+- **Traditional Chinese and Latin-script Serbian readers get names on Linux and Windows.** The bundled table holds each language's names in its default script, so a `zh-Hant` or `sr-Latn` reader, or one whose region implies that script such as `zh-TW` or `sr-ME`, got English for every locale. The table now carries 494 names in both, composed from CLDR 48.2.0, and a reader in a non-default script is looked up under its own script. Other targets already named these from the platform. Readers in a script CLDR has no names in, such as Latin-script Inuktitut, still get English.
+
 ## [4.3.0] - 2026-11-24
 
 A minor release that breaks source compatibility, deliberately, to fix how locales are identified and named. `Locale` and `Currency` are no longer data classes, so `copy` and `componentN` are gone, though code compiled against 4.2 keeps linking unless it calls them. Several results change **without a compile error**: `Locale.displayName` follows the user's language instead of being English, locale equality ignores the name, plain `sr` is Cyrillic, `Locale.current` keeps the device's region, a region can imply a script, and `BigDecimal.toString()` matches `java.math.BigDecimal`. In Swift, throwing calls are now `throws` and some labels changed. New targets: macOS arm64, Linux arm64 and Windows.

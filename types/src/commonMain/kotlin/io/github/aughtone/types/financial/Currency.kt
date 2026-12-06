@@ -135,6 +135,9 @@ class Currency @PublishedApi internal constructor(
          * current region. It relies on the [Locale.current] mapping to determine the
          * correct ISO 4217 code.
          *
+         * On Linux, an environment that names no locale gives `en-US` as the current locale, and
+         * so `USD` here; see [Locale.current].
+         *
          * @throws IllegalArgumentException if the current locale cannot be determined, or it has no
          *   country to take a currency from, such as a bare `en`. Use [currentOrNull] to receive
          *   `null` instead.

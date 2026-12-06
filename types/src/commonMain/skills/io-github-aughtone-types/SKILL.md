@@ -17,7 +17,7 @@ description: >-
   km", "$12.50" or "3 days ago" use io.github.aughtone:format-readable.
 license: Apache-2.0
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
   repository: https://github.com/aughtone/aughtone-types
 ---
 
@@ -91,7 +91,7 @@ when (val result = runOutcome { url(userInput) }) {
 
 **`Locale.current` keeps the device's region even where no shipped locale has it.** A device set to `en-ZW` gets English in Zimbabwe, `en-ZW`, not plain `en`, so `Currency.current` finds its currency; the locale is then not one `availableLocales()` lists, though it equals `localeFor` of its tag whenever that tag is shipped.
 
-**`Locale.current` and `Currency.current` throw when the platform cannot say.** Both are `requireNotNull` over a platform lookup, so they raise `IllegalArgumentException` rather than defaulting to English or USD. `Currency.current` also throws when the locale has no country, such as a bare `en`, because the currency comes from the country alone. That makes them a poor default argument, a poor property initialiser and a poor thing to read during composition. Use `Locale.currentOrNull` and `Currency.currentOrNull` where a sensible fallback exists, and keep the throwing form where none does — failing loudly beats silently rendering someone else's language.
+**`Locale.current` and `Currency.current` throw when the platform cannot say.** Both are `requireNotNull` over a platform lookup, so they raise `IllegalArgumentException` rather than defaulting to English or USD. The exception is Linux, the one platform where an ordinary environment names no locale: there, nothing set, `C` or `POSIX` gives `en-US`, and so `USD`, as the JVM does on Linux, and `currentOrNull` is never `null` — so it cannot detect an unset environment; read `LANG` for that. `Currency.current` also throws when the locale has no country, such as a bare `en`, because the currency comes from the country alone. That makes them a poor default argument, a poor property initialiser and a poor thing to read during composition. Use `Locale.currentOrNull` and `Currency.currentOrNull` where a sensible fallback exists, and keep the throwing form where none does — failing loudly beats silently rendering someone else's language.
 
 **`UnitOfMeasure.findFirst` returns `null` for an ambiguous symbol** rather than guessing by declaration order. `findFirst("gal")` is `null`, because `Gallon` and `GallonImperial` both claim it and picking one silently is a twenty-percent error. The symptom is a `null` that reads as "unknown unit" when the truth is "more than one unit". Use `findAll(symbol)`, which returns every candidate — empty for unknown, more than one for ambiguous, so the two cases stay distinguishable. **Symbol lookup is case-sensitive**, which is how `GB` (gigabyte) and `Gb` (gigabit) name different units — so never lowercase a symbol before looking it up, or you get an empty list rather than a match.
 
@@ -174,6 +174,13 @@ Then the renames, all of which the compiler finds, because the old names cease t
 - **`Url` refuses an invalid scheme, an empty host or a port outside 0..65535** when constructed and when decoded, so a payload carrying one fails to decode. `Distance` refuses a negative accuracy.
 
 **Added in 4.3.0:** macOS arm64, Linux arm64 and Windows targets; `zh-Hant`, `sr-Latn`, `sr-Latn-RS`, `iu-Latn` and `iu-Latn-CA` locales; `LanguageDisplay` for the dialect form; `BigDecimal.toPlainString()`.
+
+**Changed behaviour in 4.4.0**, with no compile error:
+
+- **On Linux, `Locale.current` is `en-US` when the environment names no locale** — nothing set, or `LANG` or `LC_ALL` set to `C` or `POSIX` — where 4.2.0 and 4.3.0 threw. `currentOrNull` is never `null` on Linux, so it cannot detect an unset environment, and `Currency.current` there is `USD`.
+- **Bundled locale names follow CLDR 49.0.0.** About 230 bundled names and 44 dialect names change wording, mostly spelling and capitalisation; 24 names now fall back to English and 81 pairs gain one. Off Linux and Windows most names still come from the platform, so a name compared as text can differ by target and by release: compare locales, never names.
+- **A Traditional Chinese or Latin-script Serbian reader gets names on Linux and Windows**, including `zh-TW`, `zh-MO` and `sr-ME`, where it got English.
+- **Built with Kotlin 2.5.0, and depends on kotlinx-serialization 1.13.0**, which a consumer receives through the API dependency.
 
 **Earlier renames still worth knowing**, because code and training data predate them:
 

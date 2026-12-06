@@ -351,8 +351,15 @@ expect fun localeForNative(languageTag: String): Locale?
  * This `expect` function is implemented once per platform, each querying whatever its system
  * exposes — `java.util.Locale` on the JVM and Android, `NSLocale` on Apple targets, `Intl` in a
  * browser, the user's locale on Windows, and the `LC_ALL`, `LC_MESSAGES` and `LANG` environment
- * variables on Linux, where the `C` and `POSIX` locales count as reporting nothing. There is no shared implementation behind
- * them, so the tag a platform reports, and whether it reports one at all, differ.
+ * variables on Linux, where the `C` and `POSIX` locales count as reporting nothing. There is no
+ * shared implementation behind them, so the tag a platform reports, and whether it reports one at
+ * all, differ.
+ *
+ * Linux alone ever reports nothing in ordinary use — a container, CI job or service commonly runs
+ * with no locale set, or `C` — so there, when neither the environment nor [fallbackTag] names a
+ * locale, the answer is `en-US`, as the JVM gives on Linux in the same environment. Linux therefore
+ * cannot tell an unset environment from a user who chose `en-US`; read `LANG` directly if that
+ * matters.
  *
  * What they report is handled the same way everywhere. A tag that resolves to a shipped locale, as
  * [resolveLocale] would find it, gives that locale, keeping the device's region if the shipped one
@@ -365,7 +372,8 @@ expect fun localeForNative(languageTag: String): Locale?
  * @param fallbackTag An optional IETF BCP 47 language tag to fall back to when the platform reports
  *        nothing, handled the same way as a reported tag. Only a malformed one yields `null`.
  * @return The current native [Locale], the [fallbackTag]'s locale if the platform gave nothing, or
- *         `null` if neither gave a well-formed tag.
+ *         `null` if neither gave a well-formed tag. On Linux, `en-US` in place of the
+ *         [fallbackTag]'s locale when no fallback is given.
  * @see Locale.current
  * @see Locale.currentOrNull
  */
@@ -397,9 +405,10 @@ fun localesByName(name: String, ignoreCase: Boolean = true): List<Locale> =
  * The name comes from the first of these that has one:
  *
  * 1. **This library's own names.** In English, the shipped locale table's name; in any other
- *    language, the bundled translations, which are in that language's default script, so a reader
- *    in another script, such as `sr-Latn` or `zh-Hant`, skips them. Where they have a name it is the
- *    same on every target.
+ *    language, the bundled translations, in the reader's own script: a language's names are in its
+ *    default script, and a reader in another script is looked up apart, so `sr-Latn` and `zh-Hant`
+ *    never receive Cyrillic or Simplified names. Where they have a name it is the same on every
+ *    target.
  * 2. **The platform's name**, from its own CLDR data: `java.util.Locale` on JVM/Android, `NSLocale`
  *    on Apple platforms, `Intl.DisplayNames` on JS/WasmJS, and the bundled full table on Linux and
  *    Windows.

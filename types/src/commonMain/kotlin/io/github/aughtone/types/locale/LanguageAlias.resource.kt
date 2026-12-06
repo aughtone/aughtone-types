@@ -8,7 +8,7 @@ package io.github.aughtone.types.locale
  * form before lookup, and `eng-CA` resolves to `en-CA`. A language with no two-letter code, such
  * as `hur` or `moh`, keeps its three-letter code and is not listed here.
  *
- * Data Source: Unicode CLDR 48.0 language aliases, through ICU 78.2, kept where the
+ * Data Source: Unicode CLDR 48.0 language aliases, through ICU 78.2, and unchanged by CLDR 49, kept where the
  * replacement is a bare language code this library ships. That covers ISO 639-2/T and 639-2/B
  * codes, deprecated codes such as `mol`, and the member languages CLDR treats as its macrolanguage,
  * such as `cmn` for `zh` and `cwd` for `cr`. Codes kept by hand in `legacyLanguageCodes` are

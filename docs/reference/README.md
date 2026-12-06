@@ -21,28 +21,28 @@ Two entries differ from that source, each marked in the file: `SV` is `USD`, whe
 
 ## Three-letter language aliases
 
-Source: Unicode CLDR 48.0 language aliases, read through ICU 78.2 in Node 24 by canonicalizing every three-letter code, 2026-11-07
+Source: Unicode CLDR 48.0 language aliases, read through ICU 78.2 in Node 24 by canonicalizing every three-letter code, 2026-11-07. Checked against CLDR 49 through ICU4J 79.1 on 2026-12-06: four three-letter mappings changed (`fat`, `mrd`, `shl`, `yol`), none to a language this library ships, so the table is unchanged
 Compiled into: `io.github.aughtone.types.locale.languageAliasMap` (`LanguageAlias.resource.kt`)
 
 An alias is kept only when CLDR's replacement is a bare language code this library ships, so `eng` → `en` is kept and `cnr` → `sr-ME` is not. That covers ISO 639-2/T and 639-2/B codes, deprecated codes such as `mol`, and the member CLDR treats as its macrolanguage, such as `cmn` → `zh` and `cwd` → `cr`. Four codes are kept by hand in `legacyLanguageCodes` instead and left out of the generated file: `iku`, `ike` and `ikt`, which resolve to `iu` (#40), and `tgl`, which goes to `tl` because CLDR's replacement `fil` ships as a separate locale. To regenerate, canonicalize `aaa`…`zzz` with `Intl.getCanonicalLocales` and apply the same filter.
 
 ## Script by language and region
 
-Source: Unicode CLDR 48.0 likely subtags, read through ICU4J 78.3 for every shipped language and every ISO 3166 country, 2026-11-24
+Source: Unicode CLDR 48.0 likely subtags, read through ICU4J 78.3 for every shipped language and every ISO 3166 country, 2026-11-24; unchanged in CLDR 49, checked through ICU4J 79.1 on 2026-12-06
 Compiled into: `io.github.aughtone.types.locale.scriptByLanguageRegion` (`LocaleRegionScript.kt`)
 
-A pair is kept only when its likely script differs from the language's own likely script, so `zh-MO` → `Hant` is kept and `zh-SG` → `Hans` is not. 45 pairs qualify. `resolveLocale` reads the script from here when a tag names a region and no script (#50). ICU4J 78.3 is the release carrying CLDR 48, matching the display-name data's 48.2.0; ICU4J 79 carries CLDR 49. `RegionScriptJvmTest` recomputes the table from ICU4J, which is a JVM test dependency only, and fails when the shipped languages or the data change.
+A pair is kept only when its likely script differs from the language's own likely script, so `zh-MO` → `Hant` is kept and `zh-SG` → `Hans` is not. 45 pairs qualify. `resolveLocale` reads the script from here when a tag names a region and no script (#50). ICU4J 79.1 is the release carrying CLDR 49, matching the display-name data's 49.0.0. `RegionScriptJvmTest` recomputes the table from ICU4J, which is a JVM test dependency only, and fails when the shipped languages or the data change.
 
 ## English language, script and region names
 
-Source: Unicode CLDR 48.2.0, `cldr-localenames-full`, the pinned package below, `main/en/languages.json`, `scripts.json` and `territories.json`, 2026-11-24
+Source: Unicode CLDR 49.0.0, `cldr-localenames-full`, the pinned package below, `main/en/languages.json`, `scripts.json` and `territories.json`, 2026-12-06
 Compiled into: `io.github.aughtone.types.locale.EnglishSubtagNames` (`EnglishSubtagNames.kt`)
 
-637 languages, 213 scripts and 295 regions. Only plain subtags are kept: language codes of two or three letters, four-letter script codes, and two-letter or three-digit region codes, with no `-alt-` forms and no language-region keys such as `en_GB`. They name a locale this library does not ship, so `kok-IN` is "Konkani (India)" on every target, Linux included, rather than its codes. The shipped locales' own names for a subtag take precedence, so a composed name agrees with the table. To regenerate, read those three files from the package, apply the same filters, sort by code, and pack each table as one `code\u0001name…` string; `DisplayNameOrderTest` pins the three counts.
+645 languages, 215 scripts and 295 regions. Only plain subtags are kept: language codes of two or three letters, four-letter script codes, and two-letter or three-digit region codes, with no `-alt-` forms and no language-region keys such as `en_GB`. They name a locale this library does not ship, so `kok-IN` is "Konkani (India)" on every target, Linux included, rather than its codes. The shipped locales' own names for a subtag take precedence, so a composed name agrees with the table. To regenerate, read those three files from the package, apply the same filters, sort by code, and pack each table as one `code\u0001name…` string; `DisplayNameOrderTest` pins the three counts.
 
 ## Dialect names
 
-Source: Unicode CLDR 48.2.0, `cldr-localenames-full`, the pinned package below, each display language's `main/<language>/languages.json`, 2026-11-24
+Source: Unicode CLDR 49.0.0, `cldr-localenames-full`, the pinned package below, each display language's `main/<language>/languages.json`, 2026-12-06
 Compiled into: `io.github.aughtone.types.locale.LocaleDialectNames` (`LocaleDialectNames.kt`)
 
 1,015 names: the keys of each shipped display language's `languages` table that are a language with a region or script (`fr-CA`, `zh-Hant`) and are themselves a shipped locale tag, without `-alt-` forms. That is 15 locales across 88 display languages; `tl` is read from `fil`. They back `LanguageDisplay.Dialect`. To regenerate, apply the same filter to the package, sort each display language's entries by tag, and pack them one string per display language as `tag\u0001name…`. `DialectNameTest` pins the count, and `DialectNamesJvmTest` checks every name against ICU4J's dialect handling for the same CLDR major release.
@@ -50,18 +50,18 @@ Compiled into: `io.github.aughtone.types.locale.LocaleDialectNames` (`LocaleDial
 ## `UNICODE-LICENSE-V3.txt` — localized display names
 
 Source: Unicode CLDR, via the npm package `cldr-localenames-full`
-Pinned: version **48.2.0**, integrity `sha512-4o0paYDz0UXhfhChAVFkmVl2CP0YTSEqE6WrC0fNafaSC5u5DAXphxH3SZ1Ujczarikr8DToKZfiok6EqWLdNQ==`
+Pinned: version **49.0.0**, integrity `sha512-nTBCysDVK+JHb2hPhb26fJGp9+Lw0mOiqVsJ/9aTEQIduBTnghTSLgZitsM7FLa1Vjr0K0hfBQMdBgoyDxK0nQ==`
 Compiled into: `LocaleDisplayNameSupplement` (all targets), `LocaleDisplayNameTable` (Linux and Windows), `EnglishSubtagNames` and `LocaleDialectNames` (all targets)
 
-The licence file is vendored here rather than the data, because the data is 1.9 MB and the package is reproducible from its version and integrity hash. Attribution is in [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
+The licence file is vendored here, as that package ships it, rather than the data. From 49.0.0 it also carries a notice for the UTS #35 specification text in the CLDR repository; the data itself remains under the Unicode License V3. The data is not vendored because the data is 1.9 MB and the package is reproducible from its version and integrity hash. Attribution is in [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 
 Names are **composed**, not transcribed: language, script and territory are read from CLDR's own files and assembled with CLDR's own `localeDisplayPattern`. That is the same rule the platforms apply, which is why the output matches them — `fr` + `en-AU` gives "anglais (Australie)" from either.
 
 ### Part of this data is not from the pinned release
 
-CLDR 48.2.0 cannot name 8,449 of the 28,842 pairs this library ships. Most of those are names rendered *in* one of the 25 Canadian Indigenous languages added in #44, for which CLDR has no locale data at all. The rest were taken from platform CLDR implementations where one could name them — JDK 26, Apple, and a Chromium browser, measured 2026-09-28 and again for the #44 pairs on 2026-11-07 — and **that portion is not reproducible from any pinned source**. Each platform carries its own CLDR version and, in places, vendor additions; Apple's handful of Inuktitut names, and its five names for Canadian Indigenous languages in themselves, exist in no CLDR release this project could find.
+When last measured, against CLDR 48.2.0, the pinned release could not name 8,449 of the 28,842 pairs this library ships; CLDR 49.0.0 composes one more pair in the bundled display languages than 48.2.0 did. Most of those are names rendered *in* one of the 25 Canadian Indigenous languages added in #44, for which CLDR has no locale data at all. The rest were taken from platform CLDR implementations where one could name them — JDK 26, Apple, and a Chromium browser, measured 2026-09-28 and again for the #44 pairs on 2026-11-07 — and **that portion is not reproducible from any pinned source**. Each platform carries its own CLDR version and, in places, vendor additions; Apple's handful of Inuktitut names, and its five names for Canadian Indigenous languages in themselves, exist in no CLDR release this project could find.
 
-Of the names that ship, **19,907 come from the pinned release and 235 from platform implementations**: the 19,581 of the last full generation, plus 166 for Cyrillic Serbian (#51) and 160 for Latin-script Inuktitut (#54), composed directly from the pinned release. A platform answer is not taken when it only echoes the codes, such as `zh (Hans)`, or when it is the platform's English fallback for a display language it has too little data for, such as "Austrian German" offered as Tibetan. Everything neither source can name falls back to English.
+In the Linux and Windows table, **20,550 names come from the pinned release, 227 from platform implementations and 3 from CLDR 48.2.0**: the self-names of Mi'kmaq, Mohawk and Okanagan, kept unchanged rather than lost. CLDR 49 no longer ships locales below its Basic coverage level in its production data, which `cldr-localenames-full` is built from; it moved them to a separate exemplars download it does not recommend for general use (CLDR-19806), and plans to remove locales still lacking core data in CLDR 50 (CLDR-16004). `iu`, `mic`, `moh` and `oka` are among them. The table was last fully generated against 48.2.0, then extended with Cyrillic Serbian (#51), Latin-script Inuktitut (#54) and Traditional Chinese and Latin-script Serbian readers, and moved to 49.0.0 by recomposing every pair from it (#60). A platform answer is not taken when it only echoes the codes, such as `zh (Hans)`, or when it is the platform's English fallback for a display language it has too little data for, such as "Austrian German" offered as Tibetan. Everything neither source can name falls back to English.
 
 This is a known weakness, deliberately accepted rather than overlooked, and it is the one part of this directory that does not meet the standard the rest of it sets. Replacing it with a citable source is tracked separately.
 

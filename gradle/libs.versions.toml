@@ -1,19 +1,21 @@
 [versions]
 namespace = "io.github.aughtone.types"
 group = "io.github.aughtone"
-versionName = "4.3.0"
+versionName = "4.4.0"
 android-minSdk = "17"
 android-compileSdk = "37"
+android-compileSdkMinor = "2"
 
-agp = "9.5.2"
-kotlin = "2.4.20"
-kotlinx-serialization = "1.11.0"
+agp = "9.5.3"
+kotlin = "2.5.0"
+kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
 vanniktech = "0.37.0"
-kotlinBrowser = "2026.9.3"
-ionspin-bignum ="0.3.10"
+kotlinBrowser = "2026.12.0"
+ionspin-bignum = "0.4.0"
 kotlinx-benchmark = "0.5.0"
-icu4j = "78.3"
+# The release carrying CLDR 49, the pinned display-name data. Move both together.
+icu4j = "79.1"
 
 [libraries]
 kotlin-browser = { module = "org.jetbrains.kotlin-wrappers:kotlin-browser", version.ref = "kotlinBrowser" }

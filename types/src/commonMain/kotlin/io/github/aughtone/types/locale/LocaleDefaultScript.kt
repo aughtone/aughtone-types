@@ -118,20 +118,23 @@ internal val Locale.effectiveScriptCode: String?
         ?: defaultScriptByLanguage[languageCode]
 
 /**
- * The display language to look this reader up under in the bundled name tables, or `null` when the
- * bundled names cannot serve it.
+ * The display language to look this reader up under in the bundled name tables: its language code,
+ * or its language and script when it reads another script than the language's default, or `null`
+ * when its script cannot be told.
  *
- * The bundled names for a language are written in that language's default script, from CLDR, so
- * the Serbian names are Cyrillic and the Chinese names Simplified. A reader in another script —
- * `sr-Latn`, `zh-Hant` — would get names it did not ask for, so it gets none here and the platform,
- * then English, answers instead. The reader's script is read as [effectiveScriptCode] reads it, so a
+ * The bundled names keyed by a bare language are written in that language's default script, from
+ * CLDR, so `sr` holds Cyrillic names and `zh` Simplified ones. A reader in another script is looked
+ * up under its own key — `sr-Latn`, `zh-Hant` — so it never receives names in a script it did not
+ * ask for: a table holding that key answers, and one that does not answers nothing, leaving the
+ * platform, then English. The reader's script is read as [effectiveScriptCode] reads it, so a
  * region that implies a script counts: `sr-ME` is a Latin reader. For a language whose locales all
- * name a script, such as Punjabi, the table's script is the shipped bare-language locale's.
+ * name a script, such as Punjabi, the default is the shipped bare-language locale's script.
  */
 internal fun bundledNamesLanguage(reader: Locale): String? {
     val language = reader.languageCode
     val tableScript = defaultScriptByLanguage[language]
         ?: localeResourceMap[language]?.scriptCode
         ?: return language
-    return language.takeIf { reader.effectiveScriptCode == tableScript }
+    val readerScript = reader.effectiveScriptCode ?: return null
+    return if (readerScript == tableScript) language else "$language-$readerScript"
 }

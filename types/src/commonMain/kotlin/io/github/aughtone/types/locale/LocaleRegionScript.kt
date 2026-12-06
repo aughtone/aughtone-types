@@ -8,7 +8,7 @@ package io.github.aughtone.types.locale
  * here when the tag names none, so `zh-MO` resolves among Traditional locales rather than falling back
  * to Simplified `zh`. A pair whose script is the language's default, the great majority, is left out.
  *
- * Taken from the Unicode CLDR 48 likely-subtags data, through ICU4J 78.3, for every shipped language
+ * Taken from the Unicode CLDR likely-subtags data, through ICU4J 78.3 and unchanged in CLDR 49 (ICU4J 79.1), for every shipped language
  * and ISO 3166 country. Regenerate it when the shipped languages change; `RegionScriptJvmTest` compares
  * it against ICU and fails when they differ.
  */
