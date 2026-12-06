@@ -52,3 +52,5 @@ Bundled names for a language are written in that language's default script, so a
 This supersedes ADR-0005 on one point: the platform is no longer the first source of a name. Its decision to pursue completeness over consistency is unaffected.
 
 ## Corrections
+
+- 2026-12-06: Consequences said a Traditional Chinese reader on Linux and Windows gets English "until the table carries Traditional names (#55)". The table now carries Traditional Chinese and Latin-script Serbian names, composed from CLDR 48.2.0, and a reader in a non-default script is looked up under its own language and script rather than skipped. The script rule in the Decision stands: no reader receives names in a script it did not ask for. Readers in other non-default scripts, such as `iu-Latn`, still get English, as CLDR has no names in them.

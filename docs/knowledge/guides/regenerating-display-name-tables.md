@@ -72,7 +72,7 @@ The Linux and Windows targets and `iosX64` cannot execute on an arm64 macOS host
 
 **When only adding locales, leave existing pairs alone.** Platform data drifts between runs, so a full regeneration rewrites a handful of established platform-filled names for no reason. Recompose everything, check that the existing pairs come out unchanged apart from that drift, and then ship the existing entries as they were plus the new pairs.
 
-**A new locale CLDR can name needs no harvest at all.** Where every part of a new pair — the language, script and region — is named in the display language's own CLDR files, compose the name directly from the pinned package, without running the emitter. Cyrillic `sr` (#51) and Latin-script `iu` (#54) were added this way, after checking that the composition reproduced the table's existing names for the same language exactly. Pairs CLDR cannot compose are simply absent and fall back to English; they still need the harvest, or a source (#32).
+**A new locale CLDR can name needs no harvest at all.** Where every part of a new pair — the language, script and region — is named in the display language's own CLDR files, compose the name directly from the pinned package, without running the emitter. Cyrillic `sr` (#51), Latin-script `iu` (#54), and the `zh-Hant` and `sr-Latn` display languages of the Linux and Windows table were added this way, after checking that the composition reproduced the table's existing names for the same language exactly. Pairs CLDR cannot compose are simply absent and fall back to English; they still need the harvest, or a source (#32).
 
 **5. Drop every name equal to the locale's English name**, the shipped table's (`localizedDisplayName(displayIn = english)`; `displayName` itself follows the device's language). CLDR answers many untranslated entries with the English word, and those add bytes to produce exactly what the English fallback already produces. Around a third of candidates go this way. Keeping them would also make `localizedDisplayNameOrNull` return English while implying a translation exists.
 
@@ -96,7 +96,7 @@ These are the baselines the tests hold as of 2026-11-22, after the Canadian Indi
 | | value | asserted in |
 |---|---|---|
 | Supplement names | 4,750, after Latin-script Inuktitut was added for #54 | `LocaleDisplayNameSupplementTest` |
-| Linux matrix names | 20,229, after Cyrillic `sr` and `sr-RS` (#51) and Latin-script Inuktitut (#54) were added | nothing — derived only |
+| Linux matrix names | 20,723, after Cyrillic `sr` and `sr-RS` (#51), Latin-script Inuktitut (#54), and Traditional Chinese and Latin-script Serbian readers were added | nothing — derived only |
 | Display languages | 114 | `LocaleDisplayNameSupplementTest` |
 | JVM: own gaps / untranslated after the supplement | 10,303 / 8,635 | `JvmCoverageTest` |
 | Apple: own gaps / untranslated after the supplement | 8,895 / 8,582 | `AppleCoverageTest` |

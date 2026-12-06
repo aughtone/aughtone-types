@@ -405,9 +405,10 @@ fun localesByName(name: String, ignoreCase: Boolean = true): List<Locale> =
  * The name comes from the first of these that has one:
  *
  * 1. **This library's own names.** In English, the shipped locale table's name; in any other
- *    language, the bundled translations, which are in that language's default script, so a reader
- *    in another script, such as `sr-Latn` or `zh-Hant`, skips them. Where they have a name it is the
- *    same on every target.
+ *    language, the bundled translations, in the reader's own script: a language's names are in its
+ *    default script, and a reader in another script is looked up apart, so `sr-Latn` and `zh-Hant`
+ *    never receive Cyrillic or Simplified names. Where they have a name it is the same on every
+ *    target.
  * 2. **The platform's name**, from its own CLDR data: `java.util.Locale` on JVM/Android, `NSLocale`
  *    on Apple platforms, `Intl.DisplayNames` on JS/WasmJS, and the bundled full table on Linux and
  *    Windows.

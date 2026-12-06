@@ -42,11 +42,11 @@ class SerbianScriptTest {
     }
 
     @Test
-    fun `bundled Serbian names are Cyrillic and not served to a Latin reader`() {
+    fun `bundled Serbian names are Cyrillic and a Latin reader is looked up apart`() {
         val french = localeFor("fr")!!
         assertEquals("sr", bundledNamesLanguage(localeFor("sr-RS")!!))
-        assertNull(bundledNamesLanguage(localeFor("sr-Latn-RS")!!))
-        assertNull(bundledNamesLanguage(localeFor("zh-TW")!!))
+        assertEquals("sr-Latn", bundledNamesLanguage(localeFor("sr-Latn-RS")!!))
+        assertEquals("zh-Hant", bundledNamesLanguage(localeFor("zh-TW")!!))
         assertEquals("zh", bundledNamesLanguage(localeFor("zh-CN")!!))
         assertEquals("fr", bundledNamesLanguage(french))
         assertNotNull(localeFor("sr")!!.localizedDisplayNameOrNull(displayIn = french))
