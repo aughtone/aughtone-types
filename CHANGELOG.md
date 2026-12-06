@@ -4,7 +4,9 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.4.0] - 2026-12-06
+
+A minor release with no API change. It moves the build to Kotlin 2.5.0 and kotlinx-serialization 1.13.0, makes `Locale.current` answer `en-US` on Linux when the environment names no locale instead of throwing, moves the bundled locale names to Unicode CLDR 49.0.0, and gives Traditional Chinese and Latin-script Serbian readers names on Linux and Windows. Several results change **without a compile error**: read the Changed entries before upgrading.
 
 ### Changed
 

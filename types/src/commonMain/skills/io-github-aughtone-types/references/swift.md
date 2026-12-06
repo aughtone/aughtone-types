@@ -2,7 +2,7 @@
 
 What the Kotlin API looks like after export, where it differs from the Kotlin form, and which differences are silent. Everything here was read from the generated Objective-C header rather than inferred.
 
-Measured against: Kotlin 2.4.20, `iosSimulatorArm64` debug framework, 2026-09-29.
+Measured against: Kotlin 2.5.0, `iosSimulatorArm64` debug framework, 2026-12-06.
 
 ## The framework and the prefix
 
@@ -133,4 +133,4 @@ Better, convert rather than retype: `coordinates.toGeoPoint()` arrives as an ord
 
 You are reading this file, so you have the sources jar. A Swift developer given only a binary XCFramework never receives it, and the only guidance that reaches them is the doc comment Kotlin writes into the framework header.
 
-The two traps that exist nowhere else — the trailing-underscore overloads on `Money`, and the opposing argument orders of `GeoPoint` and `Coordinates` — are now in those doc comments as well, so they reach a binary consumer. The rest of this file is about the export itself and has no declaration to hang on.
+The two traps that exist nowhere else — which label selects which number overload on `Money`, and the opposing argument orders of `GeoPoint` and `Coordinates` — are in those doc comments as well, so they reach a binary consumer. The rest of this file is about the export itself and has no declaration to hang on.

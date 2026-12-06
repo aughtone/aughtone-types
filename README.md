@@ -12,7 +12,7 @@ Published to Maven Central as `io.github.aughtone:types`.
 
 ```kotlin
 // build.gradle.kts
-implementation("io.github.aughtone:types:4.3.0")
+implementation("io.github.aughtone:types:4.4.0")
 ```
 
 Or through a version catalog:
@@ -20,7 +20,7 @@ Or through a version catalog:
 ```toml
 # gradle/libs.versions.toml
 [versions]
-aughtone-types = "4.3.0"
+aughtone-types = "4.4.0"
 
 [libraries]
 aughtone-types = { module = "io.github.aughtone:types", version.ref = "aughtone-types" }
@@ -32,6 +32,8 @@ implementation(libs.aughtone.types)
 ```
 
 > [!IMPORTANT]
+> **v4.4.0 Behaviour Changes**: No API is renamed or removed, but some results change without a compile error. On Linux, `Locale.current` is now `en-US` when the environment names no locale (nothing set, `C` or `POSIX`) rather than throwing, reversing 4.2.0, so `currentOrNull` is never `null` there. Bundled locale names follow Unicode CLDR 49.0.0: about 230 names and 44 dialect names change wording, and Traditional Chinese and Latin-script Serbian readers now get names on Linux and Windows. Built with Kotlin 2.5.0, and depends on kotlinx-serialization 1.13.0. See the [changelog](CHANGELOG.md).
+>
 > **v4.3.0 Breaking Changes**: A minor release that breaks source compatibility, so read the [changelog](CHANGELOG.md) before upgrading. `Locale` and `Currency` are no longer data classes: `copy` and `componentN` are gone, and `Locale(...)` and `Currency(...)` still compile through their companions. Code already compiled against 4.2 keeps working unless it calls `copy` or `componentN`. Several results change **without a compile error**. `Locale.displayName` is now in the user's current language, not English, so tests, logs and snapshots that read it vary by device: use `localizedDisplayName(displayIn = …)` for a fixed language. `Locale` equality is the language tag alone, and codes are case-normalized. Plain `sr` is now Serbian in Cyrillic, with Latin as `sr-Latn`. `Locale.current` keeps the device's region, so it may be a locale `availableLocales()` does not list. A language-region tag resolves in its region's script, so `zh-MO` and `zh-US` give Traditional Chinese. `BigDecimal.toString()` writes what `java.math.BigDecimal` does, and `Url` refuses an invalid port or empty host when constructed or decoded. In Swift, throwing calls are now `throws`, and the number overloads have new labels. Also new: macOS arm64, Linux arm64 and Windows targets, and the dialect form of a locale's name.
 >
 > **v4.2.0 Behaviour Changes**: No API is renamed or removed, but some results change without a compile error. A locale's currency now comes from its country, so `en-IN` is `INR` where it was `null`, and `bg-BG` is `EUR`. A three-letter language code now normalizes to the two-letter one, so `parseLocale("eng-US").languageTag` is `"en-US"`: compare locales, not their tags as text. A shipped locale is now found by its own tag, so `localeFor("zh-Hant-TW")` is no longer `null`. On Linux, `Locale.current` throws under `LANG=C` rather than inventing a locale. See the [changelog](CHANGELOG.md).
