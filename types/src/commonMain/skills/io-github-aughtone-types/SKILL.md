@@ -17,7 +17,7 @@ description: >-
   km", "$12.50" or "3 days ago" use io.github.aughtone:format-readable.
 license: Apache-2.0
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
   repository: https://github.com/aughtone/aughtone-types
 ---
 
@@ -174,6 +174,13 @@ Then the renames, all of which the compiler finds, because the old names cease t
 - **`Url` refuses an invalid scheme, an empty host or a port outside 0..65535** when constructed and when decoded, so a payload carrying one fails to decode. `Distance` refuses a negative accuracy.
 
 **Added in 4.3.0:** macOS arm64, Linux arm64 and Windows targets; `zh-Hant`, `sr-Latn`, `sr-Latn-RS`, `iu-Latn` and `iu-Latn-CA` locales; `LanguageDisplay` for the dialect form; `BigDecimal.toPlainString()`.
+
+**Changed behaviour in 4.4.0**, with no compile error:
+
+- **On Linux, `Locale.current` is `en-US` when the environment names no locale** — nothing set, or `LANG` or `LC_ALL` set to `C` or `POSIX` — where 4.2.0 and 4.3.0 threw. `currentOrNull` is never `null` on Linux, so it cannot detect an unset environment, and `Currency.current` there is `USD`.
+- **Bundled locale names follow CLDR 49.0.0.** About 230 bundled names and 44 dialect names change wording, mostly spelling and capitalisation; 24 names now fall back to English and 81 pairs gain one. Off Linux and Windows most names still come from the platform, so a name compared as text can differ by target and by release: compare locales, never names.
+- **A Traditional Chinese or Latin-script Serbian reader gets names on Linux and Windows**, including `zh-TW`, `zh-MO` and `sr-ME`, where it got English.
+- **Built with Kotlin 2.5.0, and depends on kotlinx-serialization 1.13.0**, which a consumer receives through the API dependency.
 
 **Earlier renames still worth knowing**, because code and training data predate them:
 
